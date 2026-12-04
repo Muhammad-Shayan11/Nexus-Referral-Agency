@@ -50,17 +50,17 @@
 }
 
 * { box-sizing: border-box; border-color: var(--border); }
-html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--background); color: var(--foreground); font-family: var(--font-sans); }
+html { scroll-behavior: smooth; overflow-x: clip; }
+body { margin: 0; overflow-x: clip; background: var(--background); color: var(--foreground); font-family: var(--font-sans); }
 button, a { font: inherit; }
 a { color: inherit; text-decoration: none; }
 button { cursor: pointer; }
 
-.loading-screen { position: fixed; inset: 0; z-index: 100; display: grid; place-content: center; justify-items: center; gap: 1.5rem; color: var(--primary-foreground); background: var(--navy); transition: opacity .65s ease, visibility .65s ease; }
+.loading-screen { position: fixed; inset: 0; z-index: 100; width: 100%; min-height: 100dvh; padding: 1.5rem; display: grid; place-content: center; justify-items: center; gap: 1.5rem; text-align: center; color: var(--primary-foreground); background: var(--navy); transition: opacity .65s ease, visibility .65s ease; }
 .loading-screen.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-.loading-screen p { margin: 0; font-size: .68rem; text-transform: uppercase; letter-spacing: .28em; }
-.loading-logo-box { width: 7.5rem; height: 6.5rem; display: flex; align-items: center; justify-content: center; animation: logo-float 1.8s ease-in-out infinite alternate; }
-.loading-logo-img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 0 24px rgba(56, 189, 248, 0.55)); }
+.loading-screen p { margin: 0; max-width: 100%; font-size: .68rem; text-transform: uppercase; letter-spacing: .28em; line-height: 1.5; }
+.loading-logo-box { width: min(7.75rem, 42vw); aspect-ratio: 558 / 468; display: flex; align-items: center; justify-content: center; overflow: visible; animation: logo-float 1.8s ease-in-out infinite alternate; will-change: transform; }
+.loading-logo-img { display: block; width: 100%; height: 100%; max-width: 100%; object-fit: contain; filter: drop-shadow(0 0 24px rgba(56, 189, 248, 0.55)); }
 @keyframes logo-float { from { transform: translateY(0) scale(0.97); } to { transform: translateY(-4px) scale(1.03); } }
 .loading-line { width: 11rem; height: 1px; overflow: hidden; background: color-mix(in oklab, var(--primary-foreground) 16%, transparent); }
 .loading-line i { display: block; width: 100%; height: 100%; background: var(--cyan); animation: load-line 1.35s ease both; transform-origin: left; }
@@ -428,6 +428,9 @@ button { cursor: pointer; }
 }
 
 @media (max-width: 600px) {
+  .loading-screen { gap: 1.2rem; padding: 1.25rem; }
+  .loading-logo-box { width: min(7.25rem, 44vw); }
+  .loading-screen p { font-size: .62rem; letter-spacing: .2em; }
   .nav-inner { gap: 0.75rem; padding: 0 1rem; }
   .brand { gap: .55rem; }
   .brand img { width: 2.75rem; height: 2.75rem; flex-shrink: 0; }
