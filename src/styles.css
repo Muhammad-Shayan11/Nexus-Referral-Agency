@@ -59,8 +59,9 @@ button { cursor: pointer; }
 .loading-screen { position: fixed; inset: 0; z-index: 100; width: 100%; min-height: 100dvh; padding: 1.5rem; display: grid; place-content: center; justify-items: center; gap: 1.5rem; text-align: center; color: var(--primary-foreground); background: var(--navy); transition: opacity .65s ease, visibility .65s ease; }
 .loading-screen.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
 .loading-screen p { margin: 0; max-width: 100%; font-size: .68rem; text-transform: uppercase; letter-spacing: .28em; line-height: 1.5; }
-.loading-logo-box { width: min(7.75rem, 42vw); aspect-ratio: 558 / 468; display: flex; align-items: center; justify-content: center; overflow: visible; animation: logo-float 1.8s ease-in-out infinite alternate; will-change: transform; }
-.loading-logo-img { display: block; width: 100%; height: 100%; max-width: 100%; object-fit: contain; filter: drop-shadow(0 0 24px rgba(56, 189, 248, 0.55)); }
+.loading-logo-box { position: relative; width: min(7.75rem, 42vw); aspect-ratio: 558 / 468; display: flex; align-items: center; justify-content: center; overflow: visible; animation: logo-float 1.8s ease-in-out infinite alternate; }
+.loading-logo-box::before { content: ""; position: absolute; inset: -2.5rem; border-radius: 9999px; background: radial-gradient(circle, rgba(56, 189, 248, 0.28) 0%, rgba(56, 189, 248, 0.08) 45%, transparent 72%); pointer-events: none; z-index: 0; }
+.loading-logo-img { position: relative; z-index: 1; display: block; width: 100%; height: 100%; max-width: 100%; object-fit: contain; background: transparent; }
 @keyframes logo-float { from { transform: translateY(0) scale(0.97); } to { transform: translateY(-4px) scale(1.03); } }
 .loading-line { width: 11rem; height: 1px; overflow: hidden; background: color-mix(in oklab, var(--primary-foreground) 16%, transparent); }
 .loading-line i { display: block; width: 100%; height: 100%; background: var(--cyan); animation: load-line 1.35s ease both; transform-origin: left; }
@@ -69,7 +70,7 @@ button { cursor: pointer; }
 .site-nav { position: fixed; inset: 0 0 auto; z-index: 50; background: color-mix(in oklab, var(--card) 88%, transparent); backdrop-filter: blur(18px); border-bottom: 1px solid color-mix(in oklab, var(--navy) 10%, transparent); }
 .nav-inner { max-width: 82rem; height: 5.25rem; margin: auto; padding: 0 2rem; display: grid; grid-template-columns: minmax(0,1fr) auto auto; align-items: center; gap: 2rem; }
 .brand { display: flex; min-width: 0; align-items: center; gap: .7rem; }
-.brand img { width: 3.2rem; height: 3.2rem; object-fit: contain; background: transparent; filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.08)); }
+.brand img { width: 3.2rem; height: 3.2rem; object-fit: contain; background: transparent; }
 .brand span { display: flex; min-width: 0; flex-direction: column; line-height: 1; }
 .brand strong { font-family: var(--font-display); font-size: 1rem; }
 .brand small { margin-top: .35rem; color: var(--muted-foreground); font-size: .62rem; text-transform: uppercase; letter-spacing: .12em; }
@@ -393,7 +394,7 @@ button { cursor: pointer; }
 .footer-main { padding: 4rem 0; display: grid; grid-template-columns: 1.8fr 0.9fr 1.3fr 1fr; gap: 3.5rem; border-top: 1px solid color-mix(in oklab, var(--primary-foreground) 13%, transparent); }
 .footer-address { display: inline-flex; align-items: center; gap: .5rem; color: color-mix(in oklab, var(--primary-foreground) 55%, transparent); font-size: 0.88rem; }
 .footer-brand .brand { margin-bottom: 1.5rem; display: inline-flex; }
-.footer-brand .brand img { width: 3.5rem; height: 3.5rem; object-fit: contain; background: transparent; filter: drop-shadow(0 0 16px rgba(56, 189, 248, 0.4)); }
+.footer-brand .brand img { width: 3.5rem; height: 3.5rem; object-fit: contain; background: transparent; }
 .footer-brand .brand strong { color: var(--primary-foreground); font-size: 1.15rem; }
 .footer-brand .brand small { color: var(--cyan); }
 .footer-brand p { max-width: 30rem; color: color-mix(in oklab, var(--primary-foreground) 60%, transparent); }
