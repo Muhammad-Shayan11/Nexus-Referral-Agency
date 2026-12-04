@@ -439,14 +439,13 @@ export function FeaturedProperties({ filter }) {
   const [lightboxSlideIndex, setLightboxSlideIndex] = useState(0);
   const [lightboxMode, setLightboxMode] = useState("floorplan"); // "floorplan" or "photos"
 
+  const normalizedFilter = filter.trim().toLowerCase();
   const visibleProperties =
-    filter === "All"
+    normalizedFilter === "all"
       ? properties
       : properties.filter(
-        (p) =>
-          p.filterCategory.toLowerCase() === filter.toLowerCase() ||
-          p.name.toLowerCase().includes(filter.toLowerCase())
-      );
+          (p) => p.filterCategory.toLowerCase() === normalizedFilter
+        );
 
   const handleOpenDrawer = (property) => {
     setSelectedProperty(property);
@@ -480,7 +479,10 @@ export function FeaturedProperties({ filter }) {
         transition={{ duration: 0.6 }}
       >
         <div>
-          <p className="eyebrow">Curated inventory · 01</p>
+          <p className="eyebrow">
+            Curated inventory · 01
+            {filter !== "All" ? ` · ${filter} (${visibleProperties.length})` : ""}
+          </p>
           <h2>
             Featured<br />properties
           </h2>
